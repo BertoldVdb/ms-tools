@@ -37,6 +37,8 @@ var CLI struct {
 
 	DumpROM DumpROM `cmd help:"Dump ROM (code) to file by uploading custom code."`
 
+	JPEGQuality JPEGQuality `cmd name:"jpeg-quality" help:"Set the JPEG quality of the running stream (MS2109/MS2109S)."`
+
 	I2CScan     I2CScan     `cmd name:"i2c-scan" help:"Scan I2C bus and show discovered devices."`
 	I2CTransfer I2CTransfer `cmd name:"i2c-txfr" help:"Perform I2C transfer."`
 

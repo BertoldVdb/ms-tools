@@ -207,7 +207,7 @@ func (h *HAL) EEPROMReloadUser() error {
 		doInIRQ = false
 		loadEEPROM = []byte{0x02, 0x66, 0x56}
 		defer time.Sleep(125 * time.Millisecond)
-	} else if h.deviceType == 2109 {
+	} else if h.deviceType == 2109 && h.deviceTypeExtra == 0 {
 		loadEEPROM = []byte{0x02, 0x5f, 0x19}
 	} else {
 		return ErrorUnknownDevice
@@ -266,6 +266,9 @@ func (h *HAL) EEPROMIsLoaded() (bool, int, error) {
 		return hdr[0] == 0x32 && hdr[1] == 0x64, eepromLen, nil
 	} else if h.deviceType == 2109 {
 		if hdr[0] == 0xa5 && hdr[1] == 0x5a {
+			return true, eepromLen, nil
+		}
+		if h.deviceTypeExtra == 0xd7 && hdr[0] == 0x5a && hdr[1] == 0xa5 {
 			return true, eepromLen, nil
 		}
 		return hdr[0] == 0x96 && hdr[1] == 0x69, eepromLen, nil
