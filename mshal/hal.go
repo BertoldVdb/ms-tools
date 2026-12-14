@@ -65,6 +65,12 @@ func New(dev gohid.HIDDevice, config HALConfig) (*HAL, error) {
 	case 0xa7:
 		h.deviceType = 2109
 
+	case 0xd7: /* MS2109S (e.g. 345F:2109): same XDATA layout as the MS2109, different mask ROM */
+		h.deviceType = 2109
+		h.deviceTypeExtra = 0xd7
+		/* The patch blobs call MS2109 ROM routines at fixed addresses, which differ here */
+		config.PatchTryInstall = false
+
 	case 0xff: /* TODO: Find a better ID register, as this will likely match many devices */
 		h.deviceType = 2107
 
@@ -164,5 +170,8 @@ func (h *HAL) GetDeviceType() string {
 		return "MS2107"
 	}
 
+	if h.deviceType == 2109 && h.deviceTypeExtra == 0xd7 {
+		return "MS2109S"
+	}
 	return "MS2109"
 }

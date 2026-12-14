@@ -30,6 +30,7 @@ In the folder 'cli' there is a simple Golang application that uses mshal to talk
 -  write **region** **addr** **value**: Write value to memory.
 - write-file **region** **addr** **filename**: Write file to memory.
 -  dump-rom **filename**: Dump ROM (code) to file by uploading custom code. It is recommended to use this with --no-patch to get an unpatched dump.
+- jpeg-quality **quality**: Change the JPEG quality of the running stream (MS2109/MS2109S). The ROM always starts the stream with quality 75.
 - i2c-scan: Scan I2C bus and show discovered devices.
 -  i2c-txfr **addr**: Perform I2C transfer.
 - gpio-set **command**: Set GPIO pin value and direction.
